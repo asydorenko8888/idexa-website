@@ -1,0 +1,13 @@
+import type { MetadataRoute } from "next";
+import { company } from "@/data/company";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/idexa-desktop-review.html", "/idexa-mobile-review.html"],
+    },
+    sitemap: `${company.url}/sitemap.xml`,
+  };
+}

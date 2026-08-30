@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Idexa — Desktop Homepage Design Review</title>
+<style>
+:root {
+  --background: #f5f3ee;
+  --background-elevated: #fbfaf7;
+  --background-muted: #ebe8e1;
+  --foreground: #141414;
+  --foreground-muted: #4f4d48;
+  --foreground-subtle: #6f6c65;
+  --accent: #0f1f33;
+  --accent-hover: #0a1624;
+  --ink: #0f1f33;
+  --ink-muted: #8a9aab;
+  --ink-border: rgba(255, 255, 255, 0.12);
+  --ink-foreground: #f5f3ee;
+  --border: #d8d3c8;
+  --border-strong: #b8b2a6;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+h1,h2,h3,h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--foreground);
+  margin: 0;
+}
+p { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+button { font: inherit; background: none; border: none; cursor: default; color: inherit; }
+.container { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+.section-number {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--foreground-subtle);
+}
+.section-number-ink { color: var(--ink-muted); }
+.eyebrow-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+.eyebrow-row .rule { height: 1px; width: 1.75rem; background: var(--border-strong); flex-shrink: 0; }
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--foreground-subtle);
+  margin: 0;
+}
+.eyebrow-ink { color: var(--ink-muted); }
+.rule-ink { background: var(--ink-border) !important; }
+.h2 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.75rem 1.5rem; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.02em;
+}
+.btn-primary { background: var(--accent); color: var(--background-elevated); }
+.btn-secondary { border: 1px solid var(--border-strong); color: var(--foreground); background: transparent; }
+.btn-link {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.02em;
+  color: var(--accent); background: none; border: none;
+}
+.btn-link-ink { color: var(--ink-foreground); }
+.header {
+  position: sticky; top: 0; z-index: 50;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 4rem;
+}
+.logo { font-family: var(--font-serif); font-size: 1.35rem; letter-spacing: -0.02em; }
+.nav-desktop { display: flex; align-items: center; gap: 1.75rem; }
+.nav-desktop a { font-size: 0.8125rem; letter-spacing: 0.02em; color: var(--foreground-muted); }
+.header-cta .btn { padding: 0.625rem 1.5rem; font-size: 0.8125rem; }
+.hamburger { display: none; width: 2.5rem; height: 2.5rem; position: relative; }
+.hamburger span {
+  position: absolute; left: 0.625rem; right: 0.625rem; height: 1px; background: var(--foreground);
+}
+.hamburger span:nth-child(1) { top: 0.85rem; }
+.hamburger span:nth-child(2) { top: 1.2rem; }
+.hamburger span:nth-child(3) { top: 1.55rem; }
+.hero { border-bottom: 1px solid var(--border); padding: 2.5rem 0; }
+.hero-grid {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem; align-items: center;
+}
+.hero h1 {
+  margin-top: 0.875rem; max-width: 36rem;
+  font-size: 2.65rem; line-height: 1.1; letter-spacing: -0.025em;
+}
+.hero-copy { margin-top: 0.875rem; max-width: 32rem; font-size: 1rem; color: var(--foreground-muted); }
+.hero-ctas { margin-top: 1.25rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-loc { margin-top: 1.25rem; padding-top: 0.875rem; border-top: 1px solid var(--border); font-size: 0.875rem; color: var(--foreground-subtle); }
+.msol-figure { margin: 0; width: 100%; }
+.msol-svg { width: 100%; height: auto; max-height: 28rem; display: block; }
+.msol-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.section { border-bottom: 1px solid var(--border); padding: 1.35rem 0; }
+.section-ink { background: var(--ink); color: var(--ink-foreground); }
+.section-ink .h2 { color: var(--ink-foreground); }
+.section-elevated { background: var(--background-elevated); }
+.approach-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 2rem; align-items: start; }
+.approach-copy {
+  border-left: 1px solid var(--border); padding-left: 2rem;
+  font-size: 1.0625rem; color: var(--foreground-muted); line-height: 1.65;
+}
+.section-desc { margin-top: 0.5rem; font-size: 1rem; color: var(--foreground-muted); line-height: 1.45; max-width: 40rem; }
+.section-desc-ink { color: var(--ink-muted); }
+.msol-head { margin-bottom: 1rem; }
+.msol-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--ink-border);
+}
+.msol-cell {
+  padding: 0.75rem 1rem; border-left: 1px solid var(--ink-border);
+}
+.msol-cell:first-child { border-left: none; }
+.msol-cell-top { display: flex; align-items: baseline; gap: 0.75rem; }
+.msol-cell-top .line { flex: 1; height: 1px; background: var(--ink-border); }
+.msol-cell h3 {
+  margin-top: 0.625rem; font-size: 1.15rem; line-height: 1.3; color: var(--ink-foreground);
+}
+.msol-cell p { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.4; color: var(--ink-muted); }
+.msol-link { margin-top: 0.75rem; }
+.eng-head { margin-bottom: 1rem; }
+.eng-table { border: 1px solid var(--border); }
+.eng-row {
+  display: grid; grid-template-columns: 3fr 7fr; gap: 1rem; align-items: baseline;
+  padding: 0.625rem 1rem; border-top: 1px solid var(--border);
+}
+.eng-row:first-child { border-top: none; }
+.eng-title { display: flex; align-items: baseline; gap: 0.625rem; }
+.eng-title h3 { font-size: 1.25rem; }
+.eng-row p { font-size: 0.975rem; line-height: 1.4; color: var(--foreground-muted); }
+.eng-head-row {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem;
+}
+.cards {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--border); padding: 1rem;
+}
+.card { padding: 0 0 0 1rem; border-left: 1px solid var(--border); }
+.card:first-child { border-left: none; padding-left: 0; }
+.card-meta { display: flex; align-items: center; gap: 0.625rem; }
+.card-meta .mini-rule { width: 1.25rem; height: 1px; background: var(--border-strong); }
+.card-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--foreground-subtle); }
+.card h3 { margin-top: 0.5rem; font-size: 1.15rem; }
+.card .loc { margin-top: 0.25rem; font-size: 0.875rem; color: var(--foreground-subtle); }
+.card .sum { margin-top: 0.5rem; font-size: 0.9375rem; line-height: 1.4; color: var(--foreground-muted); }
+.research-grid { display: grid; grid-template-columns: 4fr 8fr; gap: 2rem; align-items: start; }
+.pub-list { border: 1px solid var(--ink-border); }
+.pub { padding: 0.875rem 1rem; border-top: 1px solid var(--ink-border); }
+.pub:first-child { border-top: none; }
+.pub-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.875rem; color: var(--ink-muted); }
+.pub h3 { margin-top: 0.375rem; font-size: 1rem; line-height: 1.35; color: var(--ink-foreground); }
+.pub .doi { margin-top: 0.375rem; font-size: 0.75rem; color: rgba(138,154,171,0.7); }
+.founder-grid { display: grid; grid-template-columns: 4fr 8fr; gap: 2rem; }
+.portrait {
+  aspect-ratio: 3/4; max-width: 16rem; width: 100%;
+  border: 1px solid var(--border); background: var(--background-muted);
+  position: relative; overflow: hidden;
+}
+.portrait img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 18%;
+  display: block;
+}
+.founder-list { margin-top: 1rem; border-top: 1px solid var(--border); }
+.founder-list li {
+  display: flex; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border);
+  font-size: 0.9375rem; line-height: 1.4; color: var(--foreground-muted);
+}
+.founder-list .tick { margin-top: 0.5rem; width: 0.875rem; height: 1px; background: var(--border-strong); flex-shrink: 0; }
+.founder-btns { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.media-list { margin-top: 0.875rem; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); }
+.media-list li { padding: 0.875rem 1rem; font-family: var(--font-serif); font-size: 1.25rem; }
+.media-list li + li { border-left: 1px solid var(--border); }
+.cta { background: var(--accent); color: var(--ink-foreground); border-top: 1px solid var(--border); padding: 1.75rem 0; }
+.cta-grid { display: grid; grid-template-columns: 7fr 4fr; gap: 2rem; align-items: end; }
+.cta h2 { color: var(--ink-foreground); }
+.cta p { margin-top: 0.5rem; max-width: 36rem; font-size: 1rem; line-height: 1.45; color: rgba(245,243,238,0.8); }
+.cta .btn-primary { background: var(--background-elevated); color: var(--accent); }
+.footer { background: var(--ink); color: var(--ink-foreground); border-top: 1px solid var(--border); padding: 2rem 0; }
+.footer-grid { display: grid; grid-template-columns: 5fr 4fr 2fr; gap: 1.5rem; }
+.footer .logo { color: var(--ink-foreground); font-size: 1.5rem; }
+.footer-muted { color: var(--ink-muted); font-size: 0.875rem; line-height: 1.4; }
+.footer-nav { margin-top: 0.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.5rem; }
+.footer-nav a, .footer-legal a { font-size: 0.875rem; color: var(--ink-muted); }
+.footer-legal { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.footer-bottom {
+  margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--ink-border);
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  font-size: 0.75rem; color: var(--ink-muted);
+}
+.banner {
+  background: #162a42; color: var(--ink-muted); text-align: center;
+  font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.5rem 1rem; border-bottom: 1px solid var(--ink-border);
+}
+
+body { background: #e8e4dc; }
+.review-shell {
+  width: 1440px; max-width: 100%; margin: 0 auto;
+  background: var(--background); min-height: 100vh;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.06);
+}
+.hamburger { display: none !important; }
+.nav-desktop, .header-cta { display: flex; }
+.container { padding-left: 2.5rem; padding-right: 2.5rem; }
+@media (max-width: 1440px) {
+  .review-shell { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="banner">Idexa — Visual design review only · Standalone snapshot · Not a production page</div>
+<div class="review-shell">
+
+<header class="header">
+  <div class="container header-inner">
+    <a class="logo" href="#">Idexa</a>
+    
+    <nav class="nav-desktop" aria-label="Primary">
+      <a href="#">Home</a><a href="#">Methodology</a><a href="#">Services</a><a href="#">Case Studies</a>
+      <a href="#">Research</a><a href="#">About</a><a href="#">Insights</a><a href="#">Contact</a>
+    </nav>
+    <div class="header-cta"><span class="btn btn-primary">Book a Consultation</span></div>
+    
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow-row">
+          <span class="section-number">01</span>
+          <span class="rule"></span>
+          <p class="eyebrow">Organizational Transformation &amp; Management Consulting</p>
+        </div>
+        <h1>Transforming Organizations.<br>Building Sustainable Performance.</h1>
+        <p class="hero-copy">Idexa delivers structured organizational transformation through research-driven methodology and hands-on implementation.</p>
+        <div class="hero-ctas">
+          <span class="btn btn-primary">Explore the MSOL Methodology</span>
+          <span class="btn btn-secondary">Book a Consultation</span>
+        </div>
+        <p class="hero-loc">California, United States</p>
+      </div>
+      <div><!-- MSOL Diagram -->
+<figure class="msol-figure" aria-label="MSOL four-level interconnected framework">
+<svg viewBox="-55 38 630 424" class="msol-svg" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>MSOL Methodology — four interconnected organizational levels</title>
+<polygon class="msol-draw" pathLength="1" points="260,90 420,250 260,410 100,250" fill="none" stroke="var(--accent)" stroke-width="1.85" stroke-opacity="0.88"/>
+<circle class="msol-draw" pathLength="1" cx="260" cy="250" r="72" fill="none" stroke="var(--border-strong)" stroke-width="1.35" stroke-opacity="0.9"/>
+<g class="msol-draw" pathLength="1" fill="none" stroke="var(--accent)" stroke-width="1.75" stroke-opacity="0.82">
+<line x1="260" y1="250" x2="260" y2="132"/><line x1="260" y1="250" x2="378" y2="250"/><line x1="260" y1="250" x2="260" y2="368"/><line x1="260" y1="250" x2="142" y2="250"/>
+</g>
+<g class="msol-draw" pathLength="1" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-opacity="0.55">
+<line x1="260" y1="132" x2="378" y2="250"/><line x1="378" y1="250" x2="260" y2="368"/><line x1="260" y1="368" x2="142" y2="250"/><line x1="142" y1="250" x2="260" y2="132"/>
+</g>
+<g class="msol-fade" fill="var(--background-elevated)" stroke="var(--accent)" stroke-width="1.85">
+<rect x="249" y="121" width="22" height="22"/><rect x="367" y="239" width="22" height="22"/><rect x="249" y="357" width="22" height="22"/><rect x="131" y="239" width="22" height="22"/>
+</g>
+<g class="msol-fade" fill="var(--accent)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" font-weight="500" letter-spacing="0.08em" text-anchor="middle" dominant-baseline="central">
+<text x="260" y="132">01</text><text x="378" y="250">02</text><text x="260" y="368">03</text><text x="142" y="250">04</text>
+</g>
+<g class="msol-fade">
+<rect x="226" y="216" width="68" height="68" fill="var(--accent)"/>
+<text x="260" y="246" text-anchor="middle" fill="var(--ink-foreground)" font-family="Georgia, 'Times New Roman', serif" font-size="15" letter-spacing="0.1em">MSOL</text>
+<text x="260" y="264" text-anchor="middle" fill="var(--ink-muted)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.5" letter-spacing="0.18em">CORE</text>
+</g>
+<g class="msol-fade" font-family="ui-sans-serif, system-ui, sans-serif">
+<text x="260" y="54" text-anchor="middle" fill="var(--foreground-subtle)" font-size="7" letter-spacing="0.16em">01</text>
+<text x="260" y="70" text-anchor="middle" fill="var(--foreground)" font-size="11">Organizational Transformation</text>
+<text x="440" y="240" text-anchor="start" fill="var(--foreground-subtle)" font-size="7" letter-spacing="0.16em">02</text>
+<text x="440" y="256" text-anchor="start" fill="var(--foreground)" font-size="11">Digital &amp; HR</text>
+<text x="440" y="270" text-anchor="start" fill="var(--foreground)" font-size="11">Transformation</text>
+<text x="260" y="430" text-anchor="middle" fill="var(--foreground-subtle)" font-size="7" letter-spacing="0.16em">03</text>
+<text x="260" y="446" text-anchor="middle" fill="var(--foreground)" font-size="11">Cross-Cultural Professional Integration</text>
+<text x="80" y="240" text-anchor="end" fill="var(--foreground-subtle)" font-size="7" letter-spacing="0.16em">04</text>
+<text x="80" y="256" text-anchor="end" fill="var(--foreground)" font-size="11">Strategic Partnership</text>
+<text x="80" y="270" text-anchor="end" fill="var(--foreground)" font-size="11">&amp; B2B Excellence</text>
+</g>
+</svg>
+</figure></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="intro-heading">
+  <div class="container">
+    <div class="approach-grid">
+      <div>
+        <div class="eyebrow-row">
+          <span class="section-number">02</span><span class="rule"></span>
+          <p class="eyebrow">Approach</p>
+        </div>
+        <h2 id="intro-heading" class="h2">A System-Wide Approach to Organizational Transformation</h2>
+      </div>
+      <div class="approach-copy">
+        The Methodology of System-Wide Organizational Leadership (MSOL) provides a structured approach to diagnosing organizational challenges, developing transformation roadmaps, implementing change and measuring results.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-ink" aria-labelledby="msol-levels-heading">
+  <div class="container">
+    <div class="msol-head">
+      <div class="eyebrow-row">
+        <span class="section-number section-number-ink">03</span><span class="rule rule-ink"></span>
+        <p class="eyebrow eyebrow-ink">MSOL Framework</p>
+      </div>
+      <h2 id="msol-levels-heading" class="h2">Four Levels of Organizational Leadership</h2>
+    </div>
+    <div class="msol-grid">
+      <article class="msol-cell">
+        <div class="msol-cell-top"><span class="section-number section-number-ink">01</span><span class="line"></span></div>
+        <h3>Organizational Transformation</h3>
+        <p>Structure, processes, governance and change-management architecture.</p>
+      </article>
+      <article class="msol-cell">
+        <div class="msol-cell-top"><span class="section-number section-number-ink">02</span><span class="line"></span></div>
+        <h3>Digital &amp; HR Transformation</h3>
+        <p>Technology adoption, workforce capability and adaptive organizational governance.</p>
+      </article>
+      <article class="msol-cell">
+        <div class="msol-cell-top"><span class="section-number section-number-ink">03</span><span class="line"></span></div>
+        <h3>Cross-Cultural Professional Integration</h3>
+        <p>Building effective teams across cultural and institutional backgrounds.</p>
+      </article>
+      <article class="msol-cell">
+        <div class="msol-cell-top"><span class="section-number section-number-ink">04</span><span class="line"></span></div>
+        <h3>Strategic Partnership &amp; B2B Excellence</h3>
+        <p>Corporate account management, CRM discipline and sustainable B2B partnerships.</p>
+      </article>
+    </div>
+    <div class="msol-link"><span class="btn-link btn-link-ink">Explore the Methodology <span aria-hidden>→</span></span></div>
+  </div>
+</section>
+
+<section class="section section-elevated" aria-labelledby="engagement-heading">
+  <div class="container">
+    <div class="eng-head">
+      <div class="eyebrow-row">
+        <span class="section-number">04</span><span class="rule"></span>
+        <p class="eyebrow">Engagement Model</p>
+      </div>
+      <h2 id="engagement-heading" class="h2">From Diagnosis to Measurable Change</h2>
+      <p class="section-desc">Each engagement follows a disciplined cycle—from structured assessment through design, implementation and measurement.</p>
+    </div>
+    <ol class="eng-table">
+      <li class="eng-row"><div class="eng-title"><span class="section-number">01</span><h3>Assess</h3></div><p>Structured evaluation of organizational, HR, digital and partnership functions.</p></li>
+      <li class="eng-row"><div class="eng-title"><span class="section-number">02</span><h3>Design</h3></div><p>A tailored transformation roadmap with defined objectives, milestones and priorities.</p></li>
+      <li class="eng-row"><div class="eng-title"><span class="section-number">03</span><h3>Implement</h3></div><p>Hands-on implementation alongside leadership and staff.</p></li>
+      <li class="eng-row"><div class="eng-title"><span class="section-number">04</span><h3>Measure</h3></div><p>Evaluation of outcomes against defined efficiency and quality indicators.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="engagements-heading">
+  <div class="container">
+    <div class="eng-head-row">
+      <div>
+        <div class="eyebrow-row">
+          <span class="section-number">05</span><span class="rule"></span>
+          <p class="eyebrow">Practice</p>
+        </div>
+        <h2 id="engagements-heading" class="h2">Selected Engagements</h2>
+      </div>
+      <span class="btn-link">View Case Studies <span aria-hidden>→</span></span>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-meta"><span class="section-number">01</span><span class="mini-rule"></span><span class="card-label">Engagement</span></div>
+        <h3>Healthcare Organization</h3>
+        <p class="loc">Woodland Hills, California</p>
+        <p class="sum">Organizational assessment and management transformation.</p>
+      </article>
+      <article class="card">
+        <div class="card-meta"><span class="section-number">02</span><span class="mini-rule"></span><span class="card-label">Engagement</span></div>
+        <h3>Home Comfort Retailer</h3>
+        <p class="loc">Southern California</p>
+        <p class="sum">Operational structure and management optimization.</p>
+      </article>
+      <article class="card">
+        <div class="card-meta"><span class="section-number">03</span><span class="mini-rule"></span><span class="card-label">Engagement</span></div>
+        <h3>U.S. Professional Services Company</h3>
+        <p class="sum">Ongoing organizational and management consulting.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-ink" aria-labelledby="research-heading">
+  <div class="container">
+    <div class="research-grid">
+      <div>
+        <div class="eyebrow-row">
+          <span class="section-number section-number-ink">06</span><span class="rule rule-ink"></span>
+          <p class="eyebrow eyebrow-ink">Publications</p>
+        </div>
+        <h2 id="research-heading" class="h2">Research-Driven. Practice-Tested.</h2>
+        <p class="section-desc section-desc-ink">The MSOL framework is supported by applied management experience and academic research in organizational transformation, digital HR and B2B strategy.</p>
+        <div style="margin-top:1rem"><span class="btn-link btn-link-ink">View Research &amp; Publications <span aria-hidden>→</span></span></div>
+      </div>
+      <div class="pub-list">
+        <article class="pub">
+          <div class="pub-meta"><time>2024</time><span>International Scientific Journal “Internauka”</span></div>
+          <h3>Organizational Change Management in Transitional Economies: Administrative Leadership Strategies for Sustainable Institutional Transformation</h3>
+          <p class="doi">DOI: 10.25313/2520-2057-2024-4</p>
+        </article>
+        <article class="pub">
+          <div class="pub-meta"><time>2025</time><span>Science Online</span></div>
+          <h3>Digital Transformation of Human Resource Management in Organizations: Strategies for Artificial Intelligence Integration and Talent Development Challenges in Transitional Economies</h3>
+          <p class="doi">DOI: 10.25313/2524-2695-2025-10-06-38</p>
+        </article>
+        <article class="pub">
+          <div class="pub-meta"><time>2026</time><span>European Journal of Economics and Management Sciences</span></div>
+          <h3>Strategic Client Relationship Management in the B2B Telecommunications Sector: A Framework for Sustainable Corporate Partnerships</h3>
+          <p class="doi">DOI: 10.29013/EJEMS-26-2-40-43</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-elevated" aria-labelledby="leadership-heading">
+  <div class="container">
+    <div class="founder-grid">
+      <div>
+        <div class="portrait">
+          <img src="viktoriya-sydoruk.jpg" alt="Portrait of Viktoriya Sydoruk, Founder &amp; CEO" />
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow-row">
+          <span class="section-number">07</span><span class="rule"></span>
+          <p class="eyebrow">Leadership</p>
+        </div>
+        <h2 id="leadership-heading" class="h2" style="margin-top:0.625rem">Viktoriya Sydoruk</h2>
+        <p style="margin-top:0.25rem;color:var(--foreground-muted)">Founder &amp; CEO</p>
+        <ul class="founder-list">
+          <li><span class="tick"></span><span>12+ years of experience in business administration and organizational management</span></li>
+          <li><span class="tick"></span><span>Corporate experience including Vodafone Ukraine</span></li>
+          <li><span class="tick"></span><span>Two master’s degrees: Administrative Management and Design</span></li>
+          <li><span class="tick"></span><span>Professional and academic work in organizational transformation, management, digital HR and B2B strategy</span></li>
+          <li><span class="tick"></span><span>Leader of Ukraine award, 2023</span></li>
+          <li><span class="tick"></span><span>Achievement of the Year award, 2023</span></li>
+          <li><span class="tick"></span><span>Jury member, Ukrainian Business Award, 2025</span></li>
+        </ul>
+        <div class="founder-btns">
+          <span class="btn btn-secondary">LinkedIn</span>
+          <span class="btn btn-secondary">Google Scholar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="media-heading">
+  <div class="container">
+    <div class="eyebrow-row">
+      <span class="section-number">08</span><span class="rule"></span>
+      <p class="eyebrow" id="media-heading">As Featured In</p>
+    </div>
+    <ul class="media-list">
+      <li>California Business Journal</li>
+      <li>Dziennik Publiczny</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="cta-heading">
+  <div class="container">
+    <div class="cta-grid">
+      <div>
+        <div class="eyebrow-row">
+          <span class="section-number section-number-ink">09</span><span class="rule rule-ink"></span>
+          <p class="eyebrow eyebrow-ink">Next Step</p>
+        </div>
+        <h2 id="cta-heading" class="h2">Ready to Strengthen Your Organization?</h2>
+        <p>Start with a focused conversation about your organization’s challenges, priorities and opportunities for transformation.</p>
+      </div>
+      <div><span class="btn btn-primary">Book a Consultation</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#">Idexa</a>
+        <p class="footer-muted" style="margin-top:0.625rem;max-width:20rem">Organizational Transformation &amp; Management Consulting</p>
+        <p class="footer-muted" style="margin-top:1rem">California, USA</p>
+        <a class="footer-muted" href="mailto:info@idexainc.com" style="display:inline-block;margin-top:0.375rem;color:var(--ink-foreground)">info@idexainc.com</a>
+      </div>
+      <div>
+        <p class="section-number section-number-ink">Navigate</p>
+        <ul class="footer-nav">
+          <li><a href="#">Methodology</a></li><li><a href="#">Services</a></li>
+          <li><a href="#">Case Studies</a></li><li><a href="#">Research</a></li>
+          <li><a href="#">About</a></li><li><a href="#">Insights</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="section-number section-number-ink">Legal</p>
+        <ul class="footer-legal">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Idexa Inc.</p>
+      <p>Methodology of System-Wide Organizational Leadership (MSOL)</p>
+    </div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
