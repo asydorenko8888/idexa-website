@@ -35,7 +35,7 @@ async function deliverContactInquiry(data: ContactPayload): Promise<void> {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: process.env.CONTACT_FROM_EMAIL ?? `Idexa Contact <onboarding@resend.dev>`,
+        from: process.env.CONTACT_FROM_EMAIL ?? `Idexa Contact <contact@idexainc.com>`,
         to: [process.env.CONTACT_TO_EMAIL],
         reply_to: data.email,
         subject: data.subject.trim()
