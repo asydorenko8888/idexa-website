@@ -24,16 +24,13 @@ export function InsightCard({ insight, index, className }: InsightCardProps) {
         <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground-subtle">
           {insight.category}
         </p>
-        <time
-          dateTime={insight.date}
-          className="font-sans text-sm tracking-wide text-foreground-subtle"
-        >
-          {formatInsightDate(insight.date)}
-        </time>
-        {insight.sample ? (
-          <span className="text-xs uppercase tracking-[0.12em] text-foreground-subtle">
-            Sample
-          </span>
+        {insight.date ? (
+          <time
+            dateTime={insight.date}
+            className="font-sans text-sm tracking-wide text-foreground-subtle"
+          >
+            {formatInsightDate(insight.date)}
+          </time>
         ) : null}
       </div>
 

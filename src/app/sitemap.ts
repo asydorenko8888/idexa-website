@@ -17,9 +17,9 @@ const routes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  const insightRoutes = getAllInsights()
-    .filter((insight) => !insight.sample)
-    .map((insight) => `/insights/${insight.slug}`);
+  const insightRoutes = getAllInsights().map(
+    (insight) => `/insights/${insight.slug}`,
+  );
 
   return [...routes, ...insightRoutes].map((path) => ({
     url: `${company.url}${path === "/" ? "" : path}`,

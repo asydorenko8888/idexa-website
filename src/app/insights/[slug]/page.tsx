@@ -38,7 +38,6 @@ export async function generateMetadata({
     title: insight.title,
     description: insight.description,
     path: `/insights/${insight.slug}`,
-    noIndex: insight.sample,
   });
 }
 
@@ -59,31 +58,24 @@ export default async function InsightArticlePage({ params }: InsightPageProps) {
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-foreground-subtle">
                 {insight.category}
               </p>
-              <span className="hidden h-px w-7 bg-border-strong sm:block" aria-hidden />
-              <time
-                dateTime={insight.date}
-                className="text-sm tracking-wide text-foreground-subtle"
-              >
-                {formatInsightDate(insight.date)}
-              </time>
-              {insight.sample ? (
+              {insight.date ? (
                 <>
-                  <span className="hidden h-px w-7 bg-border-strong sm:block" aria-hidden />
-                  <span className="text-xs uppercase tracking-[0.12em] text-foreground-subtle">
-                    Sample
-                  </span>
+                  <span
+                    className="hidden h-px w-7 bg-border-strong sm:block"
+                    aria-hidden
+                  />
+                  <time
+                    dateTime={insight.date}
+                    className="text-sm tracking-wide text-foreground-subtle"
+                  >
+                    {formatInsightDate(insight.date)}
+                  </time>
                 </>
               ) : null}
             </div>
             <h1 className="font-serif text-[1.9rem] leading-[1.15] tracking-[-0.025em] text-balance sm:text-[2.35rem] sm:leading-[1.12] lg:text-[2.65rem] lg:leading-[1.1]">
               {insight.title}
             </h1>
-            {insight.sample ? (
-              <p className="mt-3.5 text-sm text-foreground-subtle">
-                This is a sample article for layout demonstration only. It does
-                not represent a published Idexa publication or client engagement.
-              </p>
-            ) : null}
           </div>
         </Container>
       </article>
@@ -91,6 +83,19 @@ export default async function InsightArticlePage({ params }: InsightPageProps) {
       <section className="border-b border-border py-5 sm:py-6">
         <Container>
           <ArticleContent content={insight.content} />
+          {insight.sourceUrl ? (
+            <p className="mt-6 max-w-3xl">
+              <a
+                href={insight.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-medium tracking-wide text-accent underline-offset-4 hover:underline"
+              >
+                View original publication
+                <span aria-hidden> →</span>
+              </a>
+            </p>
+          ) : null}
           <div className="mt-8 max-w-3xl border-t border-border pt-5">
             <Button href="/insights" variant="link">
               Back to Insights

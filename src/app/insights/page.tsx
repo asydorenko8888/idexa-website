@@ -9,13 +9,12 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "Insights",
   description:
-    "Perspectives on organizational transformation, leadership, digital HR and management consulting from Idexa.",
+    "Perspectives on organizational transformation, digital HR and client management from Idexa.",
   path: "/insights",
 });
 
 export default function InsightsPage() {
   const insights = getAllInsights();
-  const hasSampleArticles = insights.some((insight) => insight.sample);
 
   return (
     <>
@@ -30,12 +29,6 @@ export default function InsightsPage() {
         aria-labelledby="insights-index"
       >
         <Container>
-          {hasSampleArticles ? (
-            <p className="mb-5 max-w-3xl text-sm leading-relaxed text-foreground-subtle">
-              Articles marked &ldquo;Sample&rdquo; are layout demonstrations only
-              and do not represent published Idexa research or client work.
-            </p>
-          ) : null}
           <SectionHeading
             id="insights-index"
             number="01"

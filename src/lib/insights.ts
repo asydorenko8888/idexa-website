@@ -13,7 +13,9 @@ const insightCategories: InsightCategory[] = [
   "Organizational Transformation",
   "Leadership",
   "Digital Transformation",
+  "Digital HR",
   "HR",
+  "Client Management",
   "Cross-Cultural Management",
   "B2B Strategy",
 ];
@@ -31,7 +33,7 @@ function parseInsightFile(filename: string): Insight | null {
   const fileContents = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(fileContents);
 
-  if (!data.title || !data.description || !data.category || !data.date) {
+  if (!data.title || !data.description || !data.category) {
     return null;
   }
 
@@ -39,12 +41,18 @@ function parseInsightFile(filename: string): Insight | null {
     return null;
   }
 
+  const sourceUrl =
+    typeof data.sourceUrl === "string" && data.sourceUrl.startsWith("http")
+      ? data.sourceUrl
+      : undefined;
+
   return {
     slug,
     title: String(data.title),
     description: String(data.description),
     category: data.category,
-    date: String(data.date),
+    date: data.date ? String(data.date) : undefined,
+    sourceUrl,
     draft: Boolean(data.draft),
     sample: Boolean(data.sample),
     readingTime: data.readingTime ? String(data.readingTime) : undefined,
@@ -69,6 +77,7 @@ function toInsightMeta(insight: Insight): InsightMeta {
     description: insight.description,
     category: insight.category,
     date: insight.date,
+    sourceUrl: insight.sourceUrl,
     draft: insight.draft,
     sample: insight.sample,
     readingTime: insight.readingTime,
@@ -81,9 +90,14 @@ export function getAllInsights(includeDrafts = false): InsightMeta[] {
     .filter((insight): insight is Insight => insight !== null)
     .filter((insight) => includeDrafts || !insight.draft)
     .map(toInsightMeta)
-    .sort(
-      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-    );
+    .sort((a, b) => {
+      if (a.date && b.date) {
+        return new Date(b.date).getTime() - new Date(a.date).getTime();
+      }
+      if (a.date) return -1;
+      if (b.date) return 1;
+      return a.title.localeCompare(b.title);
+    });
 }
 
 export function getInsightBySlug(

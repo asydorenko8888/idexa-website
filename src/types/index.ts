@@ -45,7 +45,9 @@ export type InsightCategory =
   | "Organizational Transformation"
   | "Leadership"
   | "Digital Transformation"
+  | "Digital HR"
   | "HR"
+  | "Client Management"
   | "Cross-Cultural Management"
   | "B2B Strategy";
 
@@ -54,7 +56,8 @@ export type InsightMeta = {
   title: string;
   description: string;
   category: InsightCategory;
-  date: string;
+  date?: string;
+  sourceUrl?: string;
   draft?: boolean;
   sample?: boolean;
   readingTime?: string;
