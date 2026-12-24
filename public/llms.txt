@@ -1,0 +1,23 @@
+# Idexa Inc.
+
+> Idexa is a California management consulting firm focused on organizational transformation. The firm provides advisory and implementation services using the proprietary Methodology of System-Wide Organizational Leadership (MSOL).
+
+## Pages
+
+- [Home](https://www.idexainc.com/)
+- [About](https://www.idexainc.com/about)
+- [Services](https://www.idexainc.com/services)
+- [Methodology](https://www.idexainc.com/methodology)
+- [Case Studies](https://www.idexainc.com/case-studies)
+- [Insights](https://www.idexainc.com/insights)
+- [Research](https://www.idexainc.com/research)
+- [Contact](https://www.idexainc.com/contact)
+
+## Contact
+
+- Email: info@idexainc.com
+- Location: California, United States
+
+## Sitemap
+
+- [Sitemap](https://www.idexainc.com/sitemap.xml)
