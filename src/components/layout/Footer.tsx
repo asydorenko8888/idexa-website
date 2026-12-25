@@ -69,7 +69,15 @@ export function Footer() {
 
         <div className="mt-6 flex flex-col gap-1.5 border-t border-ink-border pt-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-ink-muted">
-            © {year} {company.legalName}
+            © {year} {company.legalName} · Website by{" "}
+            <a
+              href="https://professorwebstudio.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-ink-foreground"
+            >
+              Professor Web Studio
+            </a>
           </p>
           <p className="text-xs text-ink-muted/80">
             Methodology of System-Wide Organizational Leadership (MSOL)
